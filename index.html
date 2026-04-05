@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do you love me? ❤️</title>
+<style>
+    body {
+        text-align: center;
+        font-family: Arial;
+        background: #ffe6f0;
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        position: relative;
+    }
+
+    h1 {
+        color: #ff3366;
+        margin-top: 50px;
+        font-size: 6vw;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 5vw;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        position: absolute;
+        transition: all 0.2s;
+        min-width: 80px;
+        min-height: 40px;
+    }
+
+    #yes {
+        background: #00cc66;
+        left: 35%;
+        top: 60%;
+    }
+
+    #no {
+        background: #ff3333;
+        left: 55%;
+        top: 60%;
+    }
+
+    @media only screen and (min-width: 601px) {
+        button {
+            display: none; /* hide buttons on desktop */
+        }
+    }
+</style>
+</head>
+<body>
+
+<h1>Do you love me? ❤️</h1>
+
+<button id="yes" onclick="yesClicked()">YES</button>
+<button id="no">NO</button>
+
+<script>
+// Yes button click
+function yesClicked() {
+    document.body.innerHTML = "<h1>Yayyy ❤️ I love you too 😘</h1>";
+}
+
+// No button infinite move
+const noBtn = document.getElementById('no');
+
+function moveButton() {
+    let maxX = window.innerWidth - noBtn.offsetWidth - 10;
+    let maxY = window.innerHeight - noBtn.offsetHeight - 10;
+
+    let x = Math.random() * maxX;
+    let y = Math.random() * maxY;
+
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+}
+
+// Trigger move on hover AND click for infinite fun
+noBtn.addEventListener('mouseenter', moveButton);
+noBtn.addEventListener('click', moveButton);
+</script>
+
+</body>
+</html>
